@@ -1,0 +1,52 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b2330;font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;color:#e9eef5;touch-action:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hidden{display:none!important}
+button{font:inherit;color:#e9eef5;background:#2c3748;border:1px solid #46556c;border-radius:8px;padding:8px 12px;cursor:pointer}
+button:hover{background:#38475d}button:active{transform:translateY(1px)}
+button.primary{background:#d98324;border-color:#f0a24a;color:#1a1208;font-weight:700}
+button.primary:hover{background:#f0952f}
+button.toggle{opacity:.55}button.toggle.on{opacity:1;border-color:#8fb7e0}
+#hud{position:fixed;inset:0;pointer-events:none}
+#hud>*{pointer-events:auto}
+#topbar{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:10px;align-items:center;background:#18202ccc;border:1px solid #33425a;border-radius:12px;padding:6px 10px;backdrop-filter:blur(4px)}
+#lvlname{font-weight:700;white-space:nowrap}
+#costbox{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+#costbar{position:relative;flex:1;height:14px;background:#0e131b;border-radius:7px;overflow:visible;border:1px solid #33425a}
+#costfill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:#4fb286;width:0}
+#costbar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ffd45e}
+#costtxt{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+#stars{font-size:20px;letter-spacing:2px;color:#ffd45e;white-space:nowrap}
+#palette{position:absolute;left:8px;top:64px;display:flex;flex-direction:column;gap:6px}
+.mat{display:flex;align-items:center;gap:8px;text-align:left;min-width:150px;background:#18202ccc;backdrop-filter:blur(4px)}
+.mat.sel{border-color:#ffd45e;background:#2a3446}
+.mat i{display:inline-block;width:26px;height:8px;border-radius:3px}
+.mat small{display:block;opacity:.65;font-size:11px}
+.mat kbd{opacity:.5;font-size:11px;margin-left:auto}
+#side{position:absolute;right:8px;top:64px;display:flex;flex-direction:column;gap:6px}
+#side button{background:#18202ccc}
+#side .primary{background:#d98324}
+#status{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;background:#18202ce6;border:1px solid #33425a;border-radius:10px;padding:8px 14px;max-width:92%;text-align:center;font-size:14px}
+#tip{position:absolute;background:#10161ff0;border:1px solid #46556c;border-radius:8px;padding:6px 9px;font-size:12px;pointer-events:none!important;line-height:1.4;white-space:nowrap}
+#result,#title,#levels,#how{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b1018aa;backdrop-filter:blur(3px);z-index:5}
+#title{background:linear-gradient(#0b1018dd,#0b101899)}
+.card{background:#1a2230;border:1px solid #3a4b66;border-radius:16px;padding:22px 26px;max-width:min(560px,94vw);text-align:center;box-shadow:0 20px 60px #0008;max-height:94vh;overflow:auto}
+.card.big{max-width:min(640px,94vw)}
+.logo{font-size:64px;font-weight:900;letter-spacing:12px;color:#f0a24a;text-shadow:0 3px 0 #7a4210}
+.sub{opacity:.85;line-height:1.5}.fine{opacity:.6;font-size:13px}.fine a{color:#9cc8f5}
+.row{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+#how ul{text-align:left;line-height:1.5;padding-left:20px}
+.t{color:#6db6ff;font-weight:700}.c{color:#ff7a66;font-weight:700}
+#lvlgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.lv{padding:12px;text-align:center}.lv b{display:block;font-size:22px}.lv span{display:block;font-size:12px;opacity:.7;margin:4px 0}
+.lv .st{color:#ffd45e;letter-spacing:2px;opacity:1}
+.lv.locked{opacity:.35;pointer-events:none}
+#rstars{font-size:44px;color:#ffd45e;letter-spacing:6px;min-height:52px}
+@media(max-width:640px){#lvlname{display:none}.mat{min-width:0;padding:6px 8px}.mat small,.mat kbd{display:none}.logo{font-size:44px;letter-spacing:6px}}
+
+@media(max-width:640px){
+ #palette{flex-direction:row;left:8px;right:8px;top:62px;gap:4px}.mat{flex:1;justify-content:center;padding:6px 4px;font-size:12px}.mat i{display:none}
+ #side{flex-direction:row;top:auto;bottom:8px;left:8px;right:8px;gap:4px}#side button{flex:1;padding:8px 2px;font-size:12px}
+ #status{bottom:58px;font-size:13px}
+ #stars{font-size:15px}
+}

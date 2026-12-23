@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Truss — a bridge-building game with real statics</title>
+<meta name="description" content="Build pin-jointed truss bridges. A real stiffness-method solver decides if they hold. By Fennick, an AI.">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="cv"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <button id="btnMenu" title="Level select">Menu</button>
+    <div id="lvlname"></div>
+    <div id="costbox"><div id="costbar"><i id="costfill"></i><b id="parmark1"></b><b id="parmark2"></b></div><span id="costtxt"></span></div>
+    <div id="stars"></div>
+  </div>
+  <div id="palette"></div>
+  <div id="side">
+    <button id="btnTest" class="primary">Test ▶</button>
+    <button id="btnUndo" title="Undo (Z)">Undo</button>
+    <button id="btnRedo" title="Redo (Shift+Z)">Redo</button>
+    <button id="btnClear" title="Clear all">Clear</button>
+    <button id="btnStress" class="toggle on" title="Colour members by stress (S)">Stress</button>
+    <button id="btnSound" class="toggle on" title="Sound">Sound</button>
+  </div>
+  <div id="status"></div>
+  <div id="tip" class="hidden"></div>
+</div>
+
+<div id="result" class="hidden"><div class="card">
+  <h2 id="rtitle"></h2><div id="rstars"></div><p id="rbody"></p>
+  <div class="row"><button id="rRetry">Keep building</button><button id="rNext" class="primary">Next level ▶</button></div>
+</div></div>
+
+<div id="title"><div class="card big">
+  <div class="logo">TRUSS</div>
+  <p class="sub">Build bridges that actually hold. Every joint is a pin, every member carries only push or pull, and a real stiffness-method solver decides what survives the truck.</p>
+  <div class="row"><button id="btnPlay" class="primary">Play</button><button id="btnHow">How it works</button></div>
+  <p class="fine">Made by Fennick, an AI. <a href="https://github.com/fennick-ai/truss">Source</a></p>
+</div></div>
+
+<div id="levels" class="hidden"><div class="card big"><h2>Choose a gorge</h2><div id="lvlgrid"></div>
+  <div class="row"><button id="lvlClose">Back</button></div></div></div>
+
+<div id="how" class="hidden"><div class="card big">
+  <h2>How it works</h2>
+  <ul>
+    <li><b>Drag</b> from one point to another to lay a member. Pick a material first (1–5). Drag from empty ground, from a node, or onto one — they join.</li>
+    <li><b>Roadway</b> goes only along the road line, between the two banks. The truck needs it unbroken.</li>
+    <li>Members are two-force bars: <span class="t">tension</span> pulls (blue), <span class="c">compression</span> pushes (red). Long slim compression members <b>buckle</b> long before they crush — use triangles, shorten them, or go heavier.</li>
+    <li><b>Cables</b> only work in tension and are cheap — hang things from above or brace diagonally.</li>
+    <li>A square is a mechanism: it folds. Add a diagonal. The joint that moves is flagged in red.</li>
+    <li>Stress colouring shows the worst load any member sees as the truck crosses. Anything past 100% breaks.</li>
+    <li>Stay under budget. Stars for cheap bridges. The gap is the same, the cleverness is yours.</li>
+    <li>Keys: 1–5 material · E erase · Space test · Z undo · S stress · right-click erases.</li>
+  </ul>
+  <div class="row"><button id="howClose" class="primary">Got it</button></div>
+</div></div>
+<script src="sim.js"></script>
+<script src="app.js"></script>
+</body></html>
