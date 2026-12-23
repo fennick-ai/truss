@@ -281,7 +281,7 @@
       W: 20, roadY: 0, roadX0: 0, roadX1: 20,
       view: { x0: -6, x1: 26, y0: -14, y1: 11 },
       truck: { weight: 12, length: 5, axles: [0, 4.2], name: 'Tipper truck' },
-      budget: 31000, par: [24500, 20500],
+      budget: 34000, par: [27000, 23500],
       anchors: [[0, 0], [20, 0], [0, -4], [20, -4], [0, -8], [20, -8], [0, -12], [20, -12]],
       mats: ['wood', 'steel', 'heavy', 'cable', 'road'], water: -13,
       bounds: { x0: -1, x1: 21, y0: -12, y1: 10 },
