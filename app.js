@@ -174,7 +174,7 @@
   function schedulePreview() { clearTimeout(previewTimer); previewTimer = setTimeout(runPreview, 120); }
   function runPreview() {
     if (!design) return;
-    const r = S.loadTest(level, design, { full: true, step: 1 });
+    const r = S.loadTest(level, design, { full: true, step: 0.5 });
     preview = r;
     memberStats.clear();
     if (r.P) r.P.mem.forEach((e, k) => memberStats.set(e.m, { util: r.maxUtil[k], e }));
